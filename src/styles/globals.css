@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Gizagoo brand tokens — mirror tailwind.config.js and docs/brand.md */
+:root {
+  --goo-grape: #2a0e4a;
+  --goo-plum: #5b4a73;
+  --goo-cream: #fff6e6;
+  --goo-tangerine: #ff6a13;
+  --goo-yolk: #ffc93c;
+  --goo-mint: #2ec4a0;
+  --goo-lilac: #b9a4ff;
+  --goo-bubble: #ff8fc7;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-goo-cream font-sans text-goo-grape;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--goo-yolk);
+  color: var(--goo-grape);
+}
+
+:focus-visible {
+  outline: 3px solid var(--goo-tangerine);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .goo-display {
+    @apply font-display font-bold;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  .goo-h2 {
+    @apply goo-display text-[clamp(2.1rem,5vw,3.5rem)];
+  }
+
+  .goo-eyebrow {
+    @apply mb-4 inline-flex items-center gap-2 rounded-full border-[3px] border-goo-grape bg-white px-4 py-1.5 font-display text-sm font-semibold uppercase tracking-[0.08em];
+  }
+
+  /* Squishy game-UI buttons: hard shadow, lift on hover, squash on press. */
+  .goo-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[3px] border-goo-grape px-7 py-3.5 font-display text-lg font-semibold shadow-goo transition duration-200 ease-bounce;
+  }
+  .goo-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 9px 0 0 var(--goo-grape);
+  }
+  .goo-btn:active {
+    transform: translateY(4px) scale(1.04, 0.96);
+    box-shadow: 0 2px 0 0 var(--goo-grape);
+  }
+  .goo-btn-primary {
+    @apply bg-goo-tangerine text-goo-grape;
+  }
+  .goo-btn-yolk {
+    @apply bg-goo-yolk text-goo-grape;
+  }
+  .goo-btn-light {
+    @apply bg-white text-goo-grape;
+  }
+  .goo-btn-sm {
+    @apply px-4 py-2 text-base shadow-goo-sm;
+  }
+
+  .goo-card {
+    @apply rounded-blob border-[3px] border-goo-grape bg-white shadow-goo-lg;
+  }
+
+  .goo-link {
+    @apply font-semibold underline decoration-goo-tangerine decoration-[3px] underline-offset-4 transition hover:decoration-goo-grape;
+  }
+
+  .goo-dots {
+    background-image: radial-gradient(rgba(42, 14, 74, 0.12) 2px, transparent 2.5px);
+    background-size: 22px 22px;
+  }
+
+  .goo-dots-light {
+    background-image: radial-gradient(rgba(255, 246, 230, 0.14) 2px, transparent 2.5px);
+    background-size: 22px 22px;
+  }
+
+  .goo-field {
+    @apply w-full rounded-2xl border-[3px] border-goo-grape bg-white px-4 py-3 text-goo-grape outline-none transition placeholder:text-goo-plum/70 focus:border-goo-tangerine focus:ring-4 focus:ring-goo-tangerine/25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .goo-btn:hover,
+  .goo-btn:active {
+    transform: none;
+  }
+}
